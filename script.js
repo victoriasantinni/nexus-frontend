@@ -2,6 +2,8 @@ const API_URL = 'https://my-json-server.typicode.com/victoriasantinni/nexus-api/
 const modal = document.getElementById('modal-overlay');
 const mainScreen = document.querySelector('.main-screen');
 
+let localTasks = [];
+
 const closeModal = () => {
     modal.classList.add('hidden');
     mainScreen.classList.remove('blur-active');
@@ -14,10 +16,8 @@ const openModal = () => {
 
 document.getElementById('close-modal').onclick = closeModal;
 
-document.getElementById('show-tasks-btn').onclick = async () => {
-    const response = await fetch(API_URL);
-    const tasks = await response.json();
-    renderTasks(tasks, "Histórico de Missões");
+document.getElementById('show-tasks-btn').onclick = () => {
+    renderTasks(localTasks, "Histórico de Missões");
     openModal();
 };
 
@@ -25,7 +25,8 @@ async function getTasks() {
     try {
         const response = await fetch(API_URL);
         const tasks = await response.json();
-        updateNexus(tasks);
+        localTasks = tasks;
+        updateNexus(localTasks);
     } catch (e) { 
         console.error("Erro ao conectar com o servidor."); 
     }
@@ -84,6 +85,7 @@ document.getElementById('todo-form').onsubmit = async (e) => {
     e.preventDefault();
     
     const newTask = {
+        id: Date.now().toString(),
         titulo: document.getElementById('title').value,
         descricao: document.getElementById('description').value,
         status: document.getElementById('status-select').value,
@@ -99,24 +101,29 @@ document.getElementById('todo-form').onsubmit = async (e) => {
 
     if(res.ok) {
         e.target.reset();
-        getTasks();
+        localTasks.push(newTask); 
+        updateNexus(localTasks);
     }
 };
 
 async function updateStatus(id, newStatus) {
+    localTasks = localTasks.map(t => t.id == id ? {...t, status: newStatus} : t);
+    
     await fetch(`${API_URL}/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
     });
-    getTasks();
+
+    updateNexus(localTasks);
     closeModal();
 }
 
 async function deleteTask(id) {
     if(confirm("Excluir esta missão?")) {
+        localTasks = localTasks.filter(t => t.id != id);
         await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
-        getTasks();
+        updateNexus(localTasks);
         closeModal();
     }
 }
