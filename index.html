@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTask | Nexus AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-screen">
+        <div class="form-section">
+            <header class="main-header">
+                <h1>DevTask<span>.</span></h1>
+            </header>
+
+            <section class="glass-card">
+                <form id="todo-form">
+                    <div class="input-group">
+                        <input type="text" id="title" placeholder="Título da missão" required>
+                        <select id="status-select">
+                            <option value="a fazer">A fazer</option>
+                            <option value="em andamento">Em andamento</option>
+                            <option value="concluida">Concluída</option>
+                        </select>
+                    </div>
+                    <textarea id="description" placeholder="O que faremos hoje?" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"></textarea>
+                    <input type="url" id="task-link" placeholder="Link (ex: https://...)" class="input-link">
+                    <button type="submit" class="btn-primary" id="add-task-btn">Adicionar Tarefa</button>
+                </form>
+            </section>
+            
+            <div class="center-action">
+                <button id="show-tasks-btn" class="btn-display-tasks">Exibir Minhas Tarefas</button>
+            </div>
+        </div>
+
+        <div class="nexus-section">
+            <div class="nexus-display">
+                <div class="nexus-aura"></div>
+                
+                <div class="comic-bubble" id="nexus-bubble">
+                    <p id="nexus-speech">Nexus está online. Aguardando diretrizes...</p>
+                    <button id="nexus-action-btn" class="btn-nexus-go hidden">VAMOS!</button>
+                    <div class="bubble-tail"></div>
+                </div>
+
+                <div class="nexus-robot-v4">
+                    <div class="nexus-head">
+                        <div class="nexus-visor"></div>
+                    </div>
+                    <div class="nexus-neck"></div>
+                    <div class="nexus-torso">
+                        <div class="nexus-energy-core"></div>
+                        <div class="nexus-arm left"></div>
+                        <div class="nexus-arm right wave-animation"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="hidden">
+        <div class="modal-content">
+            <button id="close-modal" title="Fechar">✖</button>
+            <h2 class="modal-title">Missões no Radar</h2>
+            <div id="todo-list" class="task-grid"></div>
+        </div>
+    </div>
+
+    <div class="fixed-social-footer">
+        <p class="dev-label">Conheça a Desenvolvedora</p>
+        <div class="social-links">
+            <a href="https://github.com/victoriasantinni" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/victoria-santinni-b50997383/" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://www.instagram.com/victoriasantinni/" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
